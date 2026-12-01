@@ -155,7 +155,7 @@
         <p><strong id="t-disc-lbl">Disciplina:</strong> <span id="t-disc-val">Emoções, Sofrimento e Resiliência</span></p>
         <div class="authors">
           <strong id="t-authors-lbl">Desenvolvido por:</strong><br>
-          Rafaela Marcotti, Pablo Girardi, Fernando Matias Valenzuela Carlucci, Maria Eduarda Zambiazi e Maria Carolina Bortoloti.
+          Rafaela Marcotti, Pablo Girardi, Fernando Matias Valenzuela Carlucci e Maria Carolina Bortoloti.
         </div>
         <p class="professor"><strong id="t-prof-lbl">Professora:</strong> Mara Regina Soares Wanderley Lins</p>
       </div>
@@ -262,7 +262,7 @@
       </div>
 
       <div class="btn-group">
-        <button class="btn btn-secondary hidden" id="btn-prev" onclick="prevStep()">Voltar</button>
+        <button class="btn btn-secondary" id="btn-prev" onclick="prevStep()">Voltar</button>
         <button class="btn" id="btn-next" onclick="nextStep()">Avançar</button>
       </div>
     </div>
@@ -886,12 +886,8 @@ Um espaço seguro, sigiloso e multilíngue que acolhe o autoconhecimento de imig
       const prevBtn = document.getElementById('btn-prev');
       const nextBtn = document.getElementById('btn-next');
 
-      if (currentStep === 1) {
-        prevBtn.classList.add('hidden');
-      } else {
-        prevBtn.classList.remove('hidden');
-        prevBtn.innerText = dict.btnPrev;
-      }
+      prevBtn.classList.remove('hidden');
+      prevBtn.innerText = dict.btnPrev;
 
       if (currentStep === totalSteps) {
         nextBtn.innerText = dict.btnGenerate;
@@ -925,6 +921,8 @@ Um espaço seguro, sigiloso e multilíngue que acolhe o autoconhecimento de imig
     function prevStep() {
       if (currentStep > 1) {
         showStep(currentStep - 1);
+      } else {
+        goToScreen('home');
       }
     }
 
