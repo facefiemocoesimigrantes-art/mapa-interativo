@@ -103,7 +103,22 @@
     .item-result strong { display: block; font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; margin-bottom: 2px; }
     .item-result p { font-size: 0.95rem; color: var(--text); }
 
-    .quote-box { background: var(--primary-light); border-left: 4px solid var(--primary); padding: 18px; border-radius: 8px; font-style: italic; color: var(--primary); text-align: center; margin: 24px 0; font-size: 0.95rem; }
+    .quote-box {
+      background: linear-gradient(135deg, #6d28d9 0%, #5c3a92 100%);
+      border: none;
+      padding: 24px 22px;
+      border-radius: 14px;
+      font-style: italic;
+      font-weight: 600;
+      color: #ffffff;
+      text-align: center;
+      margin: 24px 0;
+      font-size: 1.18rem;
+      line-height: 1.55;
+      box-shadow: 0 10px 22px -6px rgba(92, 58, 146, 0.35);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
 
     .resources-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
     @media (max-width: 640px) { .resources-grid { grid-template-columns: 1fr; } }
@@ -118,10 +133,10 @@
     /* Estilos de Impressão */
     @media print {
       body { background: white; color: black; padding: 0; display: block; }
-      .top-bar, .btn-group, #t-support-title, #t-support-sub, .resources-grid, .quote-box, .btn-secondary, .btn-print { display: none !important; }
+      .top-bar, .btn-group, #t-support-title, #t-support-sub, .resources-grid, .btn-secondary, .btn-print { display: none !important; }
       .card { box-shadow: none; border: none; padding: 0; margin: 0; }
       .container { max-width: 100%; }
-      .map-box, .box-belong { break-inside: avoid; border: 1px solid #ccc !important; }
+      .map-box, .box-belong, .quote-box { break-inside: avoid; }
     }
   </style>
 </head>
